@@ -42,6 +42,7 @@ enum OnDeviceLanguageGate {
     /// not asked (switch off).
     static func allows(_ language: AppLanguage, modelSupports: Bool?) -> Bool {
         guard safetyCovers(language) else { return false }
+        guard language.onDevicePromptCopyReady else { return false }
         guard let modelSupports else { return ranOnDeviceBeforeTheGate(language) }
         return modelSupports
     }

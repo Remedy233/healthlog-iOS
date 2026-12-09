@@ -263,6 +263,21 @@ public enum AppLanguage: String, Sendable, CaseIterable, Equatable {
         }
     }
 
+    /// Whether the on-device prompt builders have copy written in this
+    /// language. `false` keeps ``OnDeviceLanguageGate`` closed for it even once
+    /// its safety rows exist, so the model is never asked with another
+    /// language's prompt under this interface.
+    ///
+    /// `zh-Hans` is `false` until the Chinese prompt copy lands at the 53
+    /// `pick(...)` sites; the change that writes it removes this flag and the
+    /// default on `pick(zh:)` together.
+    var onDevicePromptCopyReady: Bool {
+        switch self {
+        case .de, .en, .nl, .ko, .es: true
+        case .zhHans: false
+        }
+    }
+
     /// Whether this language writes a date year first however the reader picks
     /// (`2026년 6월 17일`, `2026年6月17日`). ``HLDateFormat`` reads this to let a
     /// year-first language govern the spelled-out styles while the pinned

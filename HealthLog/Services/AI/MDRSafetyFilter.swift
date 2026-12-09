@@ -410,7 +410,7 @@ public actor MDRSafetyFilter {
         case .nl: dutchPatterns
         case .ko: koreanPatterns
         case .es: spanishPatterns
-        case .zhHans: []
+        case .zhHans: chinesePatterns
         }
     }
 
